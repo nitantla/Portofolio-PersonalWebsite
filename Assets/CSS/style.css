@@ -1,0 +1,24 @@
+:root {
+    --primary: #283953;
+    --secondary: #f4ebdc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    outline: none;
+    border: none;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background-color: var(--secondary);
+    color: var(--primary);
+    font-weight: bold;
+}
