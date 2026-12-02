@@ -1,6 +1,7 @@
 :root {
     --primary: #283953;
     --secondary: #f4ebdc;
+    --tertiary: #ffffff;
 }
 
 * {
@@ -17,4 +18,23 @@ body {
     background-color: var(--secondary);
     color: var(--primary);
     font-weight: bold;
+}
+
+.navbar[data-bs-theme="dark"] {
+    background-color: var(--primary);
+    --bs-navbar-color: var(--secondary);
+    --bs-navbar-hover-color: var(--tertiary);
+    --bs-navbar-active-color: var(--tertiary);
+}
+
+.offcanvas {
+    --bs-offcanvas-bg: var(--primary);
+    --bs-offcanvas-color: var(--secondary);
+}
+
+.logo {
+    width: 100px;
+    display: flex;
+    justify-content: left;
+    align-items: center;
 }
