@@ -1,3 +1,6 @@
+import { projects, type Project } from "./projects";
+
+
 const WHATSAPP_NUMBER = "6285129930785";
 const DRAFT_KEY = "contactFormDraft";
 
@@ -77,4 +80,32 @@ if (form) {
         form.reset();
         clearDraft();
     });
+}
+
+function createProjectCard (project: Project): string {
+    const badges = project.stack
+        .map((tech) => `<span class="badge card-stack">${tech}</span>`)
+        .join("");
+
+
+    return `
+        <div class="col">
+            <div class="card project-card h-100">
+                <img src="${project.image}" class="card-img-top" alt="${project.alt}">
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title"><i class="fa-solid ${project.icon}"></i> ${project.title}</h4>
+                    <p class="card-text">${project.description}</p>
+                    <div class="mb-3 d-flex flex-wrap gap-2">${badges}</div>
+                    <a href="${project.link}" target="_blank" rel="noopener noreferrer"
+                        class="card-link mt-auto">Source Code
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+            </div>
+        </div>`
+}
+
+const projectList = document.querySelector<HTMLDivElement>("#projectList");
+
+if (projectList) {
+    projectList.innerHTML = projects.map(createProjectCard).join("");
 }
