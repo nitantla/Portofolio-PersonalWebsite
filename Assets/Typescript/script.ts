@@ -148,3 +148,16 @@ if (skillList) {
         skillList.appendChild(clone);
     });
 }
+
+function getGreeting(hour: number): string {
+    if (hour >= 5 && hour < 11) return "good morning";
+    if (hour >= 11 && hour < 15) return "good afternoon";
+    if (hour >= 15 && hour < 24) return "good evening";
+    return "night owl";
+}
+
+const greetingElement = document.querySelector<HTMLParagraphElement>("#greeting");
+
+if (greetingElement) {
+    greetingElement.textContent = `Hi, ${getGreeting(new Date().getHours())}`;
+}
