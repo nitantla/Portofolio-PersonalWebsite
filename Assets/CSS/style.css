@@ -38,3 +38,50 @@ body {
     justify-content: left;
     align-items: center;
 }
+
+.btn-cv {
+    --bs-btn-color: var(--primary);
+    --bs-btn-bg: var(--secondary);
+    --bs-btn-border-color: var(--secondary);
+    --bs-btn-hover-color: var(--primary);
+    --bs-btn-hover-bg: var(--tertiary);
+    --bs-btn-hover-border-color: var(--tertiary);
+    --bs-btn-active-color: var(--primary);
+    --bs-btn-active-bg: var(--tertiary);
+    --bs-btn-active-border-color: var(--tertiary);
+}
+
+.hero .name {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+.profileimg {
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+
+.btn-hero {
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+.btn-hero:hover {
+    background-color: var(--secondary);
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-hero-outline {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-hero-outline:hover {
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+.sosmed a {
+    color: var(--primary);
+    font-size: 1.5rem;
+}
