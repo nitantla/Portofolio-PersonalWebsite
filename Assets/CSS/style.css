@@ -157,17 +157,37 @@ body {
     margin-bottom: 2.5rem;
 }
 
+.skills-marquee {
+    overflow: hidden;
+    padding: 1.5rem 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
 .skills-list {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: auto;
-    max-width: 760px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(0.75rem, 2vw, 1.5rem);
+    display: flex;
+    width: max-content;
+    animation: skills-scroll 30s linear infinite;
+}
+
+.skills-marquee:hover .skills-list {
+    animation-play-state: paused;
+}
+
+@keyframes skills-scroll {
+    to {
+        transform: translateX(-50%);
+    }
 }
 
 .skills-item {
+    flex: 0 0 auto;
+    width: clamp(100px, 22vw, 130px);
+    margin-right: 1.25rem;
+    background-color: var(--tertiary);
     border-radius: 1rem;
     padding: clamp(1rem, 3vw, 2rem) 0.5rem;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -175,6 +195,23 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skills-list {
+        animation: none;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .skills-item {
+        margin: 0.625rem;
+    }
+
+    .skills-item[aria-hidden="true"] {
+        display: none;
+    }
 }
 
 .skills-item:hover {
@@ -251,11 +288,6 @@ body {
 }
 
 @media(min-width: 1200px) {
-    .skills-list {
-        max-width: none;
-        grid-template-columns: repeat(9, 1fr);
-    }
-
     .skills-name {
         font-size: 0.9rem;
     }

@@ -136,3 +136,15 @@ if (projectList && prevButton && nextButton) {
 
     updateButtons();
 }
+
+const skillList = document.querySelector<HTMLUListElement>("#skillList");
+
+if (skillList) {
+    const originals = Array.from(skillList.children);
+
+    originals.forEach((item) => {
+        const clone = item.cloneNode(true) as HTMLElement;
+        clone.setAttribute("aria-hidden", "true");
+        skillList.appendChild(clone);
+    });
+}
