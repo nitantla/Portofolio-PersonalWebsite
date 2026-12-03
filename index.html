@@ -76,7 +76,8 @@
                                 <i class="fa-solid fa-message"></i> Contact Me
                             </a>
                         </div>
-                        <ul class="sosmed list-unstyled d-flex gap-3 justify-content-center justify-content-lg-start mt-4">
+                        <ul
+                            class="sosmed list-unstyled d-flex gap-3 justify-content-center justify-content-lg-start mt-4">
                             <li class="sosmed-item"><a href="https://github.com/nitantla" target="_blank"
                                     rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a></li>
                             <li class="sosmed-item"><a href="#" target="_blank" rel="noopener noreferrer"><i
@@ -96,10 +97,21 @@
 
         <!-- Projects Section -->
         <section id="Projects">
-            <article class="container-xxl px-4 py-5">
+            <article class="container-xl px-4 px-lg-5">
                 <p class="section-label">FEATURED PROJECTS</p>
                 <h2 class="project-title">Things I've Built</h2>
-                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" id="projectList"></div>
+
+                <div class="projects-carousel">
+                    <button type="button" class="carousel-btn" id="projectPrev" aria-label="Previous projects">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <div class="projects-track" id="projectList"></div>
+
+                    <button type="button" class="carousel-btn" id="projectNext" aria-label="Next projects">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
             </article>
         </section>
 

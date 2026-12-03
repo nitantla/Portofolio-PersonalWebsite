@@ -89,7 +89,7 @@ function createProjectCard (project: Project): string {
 
 
     return `
-        <div class="col">
+        <div class="project-slide">
             <div class="card project-card h-100">
                 <img src="${project.image}" class="card-img-top" alt="${project.alt}">
                 <div class="card-body d-flex flex-column">
@@ -105,7 +105,34 @@ function createProjectCard (project: Project): string {
 }
 
 const projectList = document.querySelector<HTMLDivElement>("#projectList");
+const prevButton = document.querySelector<HTMLButtonElement>("#projectPrev");
+const nextButton = document.querySelector<HTMLButtonElement>("#projectNext");
 
 if (projectList) {
     projectList.innerHTML = projects.map(createProjectCard).join("");
+}
+
+if (projectList && prevButton && nextButton) {
+    const scrollByCard = (direction: 1 | -1): void => {
+        const firstSlide = projectList.querySelector<HTMLElement>(".project-slide");
+        if (!firstSlide) return;
+
+        const gap = parseFloat(getComputedStyle(projectList).columnGap) || 0;
+        const step = firstSlide.offsetWidth + gap;
+
+        projectList.scrollBy({ left: step * direction, behavior: "smooth" });
+    };
+
+    const updateButtons = (): void => {
+        const maxScroll = projectList.scrollWidth - projectList.clientWidth;
+        prevButton.disabled = projectList.scrollLeft <= 1;
+        nextButton.disabled = projectList.scrollLeft >= maxScroll - 1;
+    };
+
+    prevButton.addEventListener("click", () => scrollByCard(-1));
+    nextButton.addEventListener("click", () => scrollByCard(1));
+    projectList.addEventListener("scroll", updateButtons, { passive: true });
+    window.addEventListener("resize", updateButtons);
+
+    updateButtons();
 }

@@ -101,7 +101,18 @@ body {
         var(--primary) calc(100% - 100px),
         var(--secondary) 100%
     );
-    padding-block: 5rem;
+    padding-top: 9rem;
+    padding-bottom: 7rem;
+}
+
+#Projects article {
+    position: relative;
+    z-index: 2;
+}
+
+#Projects .section-label,
+#Projects .project-title {
+    color: var(--secondary);
 }
 
 .section-label {
@@ -254,4 +265,95 @@ body {
     .profileimg {
         margin-bottom: -60px;
     }
+}
+
+.projects-carousel {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.projects-track {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.5rem;
+    scrollbar-width: none;
+    padding: 0.75rem 0.5rem 2rem;
+}
+
+.projects-track::-webkit-scrollbar {
+    display: none;
+}
+
+.project-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .project-slide {
+        flex-basis: calc((100% - 1.5rem) / 2);
+    }
+}
+
+@media (min-width: 1200px) {
+    .project-slide {
+        flex-basis: calc((100% - 3rem) / 3);
+    }
+}
+
+.carousel-btn {
+    flex: 0 0 auto;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    color: var(--primary);
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.carousel-btn:hover:not(:disabled) {
+    background-color: var(--tertiary);
+}
+
+.carousel-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+@media (max-width: 767.98px) {
+    .projects-carousel {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 1rem;
+    }
+
+    .projects-track {
+        flex: 0 0 100%;
+        order: 0;
+    }
+
+    #projectPrev {
+        order: 1;
+    }
+
+    #projectNext {
+        order: 2;
+    }
+}
+
+.project-card .card-title {
+    font-size: 1.15rem;
+}
+
+.project-card .card-text {
+    font-size: 0.95rem;
 }
