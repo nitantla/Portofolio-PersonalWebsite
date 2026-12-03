@@ -1,8 +1,61 @@
 const WHATSAPP_NUMBER = "6285129930785";
+const DRAFT_KEY = "contactFormDraft";
+
+interface ContactDraft {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+}
 
 const form = document.querySelector<HTMLFormElement>("#contactForm");
 
+function saveDraft(target: HTMLFormElement): void {
+    const data = new FormData(target);
+    const draft: ContactDraft = {
+        name: String(data.get("name")),
+        email: String(data.get("email")),
+        subject: String(data.get("subject")),
+        message: String(data.get("message")),
+    };
+    try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+
+    }
+}
+
+function loadDraft(target: HTMLFormElement): void {
+    try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if(!raw) return;
+
+        const draft = JSON.parse(raw) as Partial<ContactDraft>;
+        for (const [key, value] of Object.entries(draft)) {
+            const field = target.elements.namedItem(key) ;
+            if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
+                field.value = value ?? "";
+            }
+        }
+    } catch {
+
+    }
+}
+
+function clearDraft(): void {
+    try {
+        localStorage.removeItem(DRAFT_KEY);
+    } catch {
+
+    }
+}
+
 if (form) {
+    loadDraft(form);
+
+    form.addEventListener("input", () => saveDraft(form));
+
+
     form.addEventListener("submit", (event: SubmitEvent) => {
         event.preventDefault();
 
@@ -22,5 +75,6 @@ if (form) {
 
         window.open(url, "_blank", "noopener, noreferrer");
         form.reset();
+        clearDraft();
     });
 }
