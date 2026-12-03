@@ -187,7 +187,8 @@ body {
     flex: 0 0 auto;
     width: clamp(100px, 22vw, 130px);
     margin-right: 1.25rem;
-    background-color: var(--tertiary);
+    background-color: var(--primary);
+    color: var(--secondary);
     border-radius: 1rem;
     padding: clamp(1rem, 3vw, 2rem) 0.5rem;
     transition: transform 0.2s, box-shadow 0.2s;
@@ -216,6 +217,9 @@ body {
 
 .skills-item:hover {
     transform: translateY(-6px);
+    border: 1px solid var(--primary);
+    background-color: var(--secondary);
+    color: var(--primary);
     box-shadow: 0 10px 25px rgba(40, 57, 83, 0.2);
 }
 
