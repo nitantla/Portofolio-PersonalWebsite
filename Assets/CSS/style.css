@@ -85,3 +85,53 @@ body {
     color: var(--primary);
     font-size: 1.5rem;
 }
+
+#Projects {
+    color: var(--secondary);
+    background: linear-gradient(
+        to bottom,
+        var(--secondary) 0,
+        var(--primary) 150px,
+        var(--primary) calc(100% - 150px),
+        var(--secondary) 100%
+    );
+    padding-block: 7rem;
+}
+
+.section-label {
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+.project-title {
+    margin-bottom: 2rem;
+}
+
+.project-card {
+    background-color: var(--tertiary);
+    color: var(--primary);
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(40, 57, 83, 0.2);
+}
+
+.project-card .card-img-top {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.card-stack {
+    background-color: var(--primary);
+    color: var(--secondary);
+}
+
+.card-link {
+    color: var(--primary);
+}
