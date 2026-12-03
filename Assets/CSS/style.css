@@ -91,11 +91,11 @@ body {
     background: linear-gradient(
         to bottom,
         var(--secondary) 0,
-        var(--primary) 150px,
-        var(--primary) calc(100% - 150px),
+        var(--primary) 100px,
+        var(--primary) calc(100% - 100px),
         var(--secondary) 100%
     );
-    padding-block: 7rem;
+    padding-block: 5rem;
 }
 
 .section-label {
@@ -134,4 +134,54 @@ body {
 
 .card-link {
     color: var(--primary);
+}
+
+.skills-title {
+    margin-bottom: 2.5rem;
+}
+
+.skills-list {
+    list-style: none;
+    padding: 0;
+    margin: auto;
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.skills-item {
+    border-radius: 1rem;
+    padding: clamp(1rem, 3vw, 2rem) 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.skills-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(40, 57, 83, 0.2);
+}
+
+.skills-item i {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    margin-bottom: 0.5rem;
+}
+
+.skills-name {
+    margin: 0;
+    font-size: clamp(0.75rem, 2.5vw, 1rem);
+}
+
+@media(min-width: 1200px) {
+    .skills-list {
+        max-width: none;
+        grid-template-columns: repeat(9, 1fr);
+    }
+
+    .skills-name {
+        font-size: 0.9rem;
+    }
 }
